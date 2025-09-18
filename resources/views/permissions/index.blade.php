@@ -94,7 +94,11 @@
 </header>
 
 <div class="container">
-    <h1>Lista de Permisos</h1>
+     <h1>Lista de permisos</h1>
+
+    <a href="{{ route('permissions.create') }}" style="display:inline-block; margin-bottom:1rem; padding:0.5rem 1rem; background-color:#3B5998; color:#fff; text-decoration:none; border-radius:5px;">+ Crear Permiso</a>
+
+   
 
     <table>
         <thead>

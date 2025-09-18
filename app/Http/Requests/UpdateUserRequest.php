@@ -25,6 +25,7 @@ class UpdateUserRequest extends FormRequest
             'name' => 'sometimes|required|string|max:255',
             'email' => 'sometimes|required|string|email|unique:users,email,' . $this->user->id,
             'password' => 'nullable|string|min:8|confirmed',
+            'status' => 'sometimes|required|in:active,inactive',
             'role_id' => 'sometimes|required|exists:roles,id', 
             'permissions' => 'nullable|array',
             'permissions.*' => 'exists:permissions,id',

@@ -20,7 +20,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::middleware(['auth'])->group(function () {
 
     // Ruta del dashboard
-     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // Rutas de Roles con permisos
     Route::resource('roles', RoleController::class);
@@ -29,8 +29,7 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('permissions', PermissionGeneralController::class);
 
     //Rutas de usuarios
-    Route::get('users/create', [UserController::class, 'create'])->name('users.create');
-    Route::post('users', [UserController::class, 'store'])->name('users.store');
+    Route::resource('users', UserController::class);
 
 
     // Asignar permisos a usuarios

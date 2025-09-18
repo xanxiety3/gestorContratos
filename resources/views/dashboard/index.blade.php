@@ -33,9 +33,9 @@
 <body>
     <h1>Dashboard</h1>
     <div class="menu">
-        <a href="{{ route('roles.create') }}">Crear Rol</a>
-        <a href="{{ route('permissions.create') }}">Crear Permiso</a>
-        <a href="{{ route('users.create') }}">Crear Usuario</a>
+        <a href="{{ route('roles.index') }}">Crear Rol</a>
+        <a href="{{ route('permissions.index') }}">Crear Permiso</a>
+        <a href="{{ route('users.index') }}">Crear Usuario</a>
         <!-- Agrega más enlaces según necesites -->
     </div>
 </body>
