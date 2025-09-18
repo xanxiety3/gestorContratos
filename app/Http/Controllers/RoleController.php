@@ -9,6 +9,7 @@ namespace App\Http\Controllers;
 use App\Models\Role;
 use App\Http\Requests\StoreRoleRequest;
 use App\Http\Requests\UpdateRoleRequest;
+use App\Models\Permission;
 
 class RoleController extends Controller
 {
@@ -50,10 +51,18 @@ class RoleController extends Controller
     }
 
     // Mostrar formulario de edición
-    public function edit(Role $role)
+    public function edit($id)
     {
-        return view('roles.edit', compact('role'));
+        // Traer el rol según el ID
+        $role = Role::findOrFail($id);
+
+        // Traer todos los permisos
+        $permissions = Permission::all();
+
+        // Pasar las variables a la vista
+        return view('roles.edit', compact('role', 'permissions'));
     }
+
 
     // Actualizar un rol
     public function update(UpdateRoleRequest $request, Role $role)

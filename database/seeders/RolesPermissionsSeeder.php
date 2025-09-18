@@ -20,15 +20,35 @@ class RolesPermissionsSeeder extends Seeder
         // 1️⃣ Crear permisos básicos
         // -----------------------------
         $permissions = [
+            // Usuarios
             ['name' => 'create_user', 'description' => 'Crear usuarios', 'status' => 'active'],
             ['name' => 'view_user', 'description' => 'Ver usuarios', 'status' => 'active'],
             ['name' => 'edit_user', 'description' => 'Editar usuarios', 'status' => 'active'],
             ['name' => 'delete_user', 'description' => 'Eliminar usuarios', 'status' => 'active'],
+
+            // Contratos
             ['name' => 'create_contract', 'description' => 'Crear contratos', 'status' => 'active'],
             ['name' => 'view_contract', 'description' => 'Ver contratos', 'status' => 'active'],
             ['name' => 'edit_contract', 'description' => 'Editar contratos', 'status' => 'active'],
             ['name' => 'delete_contract', 'description' => 'Eliminar contratos', 'status' => 'active'],
+
+            // Roles
+            ['name' => 'create_roles', 'description' => 'Crear roles', 'status' => 'active'],
+            ['name' => 'view_roles', 'description' => 'Ver roles', 'status' => 'active'],
+            ['name' => 'edit_roles', 'description' => 'Editar roles', 'status' => 'active'],
+            ['name' => 'delete_roles', 'description' => 'Eliminar roles', 'status' => 'active'],
+
+            // Permisos
+            ['name' => 'create_permissions', 'description' => 'Crear permisos', 'status' => 'active'],
+            ['name' => 'view_permissions', 'description' => 'Ver permisos', 'status' => 'active'],
+            ['name' => 'edit_permissions', 'description' => 'Editar permisos', 'status' => 'active'],
+            ['name' => 'delete_permissions', 'description' => 'Eliminar permisos', 'status' => 'active'],
+            
+            // Asignaciones
+            ['name' => 'assign_permissions_to_role', 'description' => 'Asignar permisos a roles', 'status' => 'active'],
+            ['name' => 'assign_permissions_to_user', 'description' => 'Asignar permisos a usuarios', 'status' => 'active'],
         ];
+
 
         foreach ($permissions as $perm) {
             Permission::updateOrCreate(['name' => $perm['name']], $perm);

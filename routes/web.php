@@ -1,13 +1,15 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PermissionGeneralController;
 use App\Http\Controllers\PermissionRoleController;
 use App\Http\Controllers\PermissionUserController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
-
+// Rutas publicas
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
@@ -17,11 +19,14 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 // Grupo de rutas protegidas por autenticación
 Route::middleware(['auth'])->group(function () {
 
+    // Ruta del dashboard
+     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
     // Rutas de Roles con permisos
     Route::resource('roles', RoleController::class);
 
     // Rutas de Permisos con permisos
-    Route::resource('permissions', PermissionController::class);
+    Route::resource('permissions', PermissionGeneralController::class);
 
     //Rutas de usuarios
     Route::get('users/create', [UserController::class, 'create'])->name('users.create');

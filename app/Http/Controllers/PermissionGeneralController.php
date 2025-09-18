@@ -1,11 +1,13 @@
 <?php
 
-use App\Http\Controllers\Controller;
+namespace App\Http\Controllers;
+
 use App\Models\Permission;
 use App\Http\Requests\StorePermissionRequest;
 use App\Http\Requests\UpdatePermissionRequest;
 
-class PermissionController extends Controller
+
+class PermissionGeneralController extends Controller
 {
     public function __construct()
     {
